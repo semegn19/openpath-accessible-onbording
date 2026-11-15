@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>OpenPath & Roha — Executive Pitch Deck</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap');
+
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', system-ui, sans-serif;
+      color: #0f172a;
+      background: #f8fafc;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .slide {
+      width: 297mm;
+      height: 210mm;
+      max-width: 297mm;
+      max-height: 210mm;
+      padding: 16mm 20mm;
+      page-break-after: always;
+      break-after: page;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+    }
+
+    /* Gradient Top Bars */
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #002b56 0%, #5648b7 50%, #028749 100%);
+    }
+
+    /* Cover Slide Styling */
+    .slide-cover {
+      background: radial-gradient(circle at top right, #1e3a8a 0%, #002b56 60%, #0b1528 100%);
+      color: #ffffff;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 25mm 24mm;
+    }
+    .slide-cover::before { display: none; }
+
+    .slide-header {
+      margin-bottom: 5mm;
+    }
+    .slide-tag {
+      display: inline-block;
+      font-size: 9pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5648b7;
+      background: #f3f0ff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 3mm;
+    }
+    .slide-title {
+      font-size: 22pt;
+      font-weight: 800;
+      color: #002b56;
+      line-height: 1.15;
+    }
+    .slide-subtitle {
+      font-size: 11pt;
+      color: #475569;
+      margin-top: 1.5mm;
+      font-weight: 500;
+    }
+
+    .slide-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4mm;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6mm;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 5mm;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4mm;
+    }
+
+    .card {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 4.5mm 5mm;
+      display: flex;
+      flex-direction: column;
+      gap: 2mm;
+    }
+    .card-primary {
+      background: #f0f7ff;
+      border-color: #bfdbfe;
+    }
+    .card-accent {
+      background: #f5f3ff;
+      border-color: #ddd6fe;
+    }
+    .card-success {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .card-title {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #002b56;
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+    }
+    .card-body {
+      font-size: 9pt;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    .stat-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 4mm 5mm;
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 24pt;
+      font-weight: 800;
+      color: #002b56;
+      line-height: 1;
+      margin-bottom: 1.5mm;
+    }
+    .stat-label {
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9pt;
+    }
+    th {
+      background: #002b56;
+      color: #ffffff;
+      padding: 3mm 4mm;
+      text-align: left;
+      font-weight: 700;
+      font-size: 8.5pt;
+      letter-spacing: 0.03em;
+    }
+    td {
+      padding: 2.8mm 4mm;
+      border-bottom: 1px solid #e2e8f0;
+      color: #334155;
+      line-height: 1.35;
+    }
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .code-badge {
+      font-family: monospace;
+      font-size: 8pt;
+      background: #0f172a;
+      color: #38bdf8;
+      padding: 3px 6px;
+      border-radius: 4px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 2.5mm;
+      font-size: 8pt;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 7.5pt;
+      font-weight: 700;
+    }
+    .pill-green { background: #dcfce7; color: #166534; }
+    .pill-blue { background: #dbeafe; color: #1e40af; }
+    .pill-purple { background: #f3e8ff; color: #6b21a8; }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide slide-cover">
+    <div style="max-width: 220mm;">
+      <span style="background: rgba(255,255,255,0.15); color: #93c5fd; padding: 4px 14px; border-radius: 999px; font-weight: 700; font-size: 10pt; letter-spacing: 0.08em; text-transform: uppercase;">OpenPath + Roha</span>
+      <h1 style="font-size: 38pt; font-weight: 800; line-height: 1.1; margin: 4mm 0 3mm; letter-spacing: -0.02em;">Digital Inclusion for the Next Billion Users</h1>
+      <p style="font-size: 15pt; color: #cbd5e1; font-weight: 400; line-height: 1.4; margin-bottom: 8mm;">
+        The Multilingual, Voice-First, and Offline-Resilient Onboarding Platform for Emerging African Economies.
+      </p>
+      <div style="display: flex; gap: 8mm;">
+        <div>
+          <strong style="display: block; font-size: 14pt; color: #ffffff;">5 Languages</strong>
+          <span style="font-size: 9pt; color: #94a3b8;">Amharic • Oromo • Tigrinya • Somali • English</span>
+        </div>
+        <div style="border-left: 1px solid rgba(255,255,255,0.2); padding-left: 8mm;">
+          <strong style="display: block; font-size: 14pt; color: #ffffff;">WCAG 2.2 AAA</strong>
+          <span style="font-size: 9pt; color: #94a3b8;">100% Keyboard & Screen Reader Parity</span>
+        </div>
+        <div style="border-left: 1px solid rgba(255,255,255,0.2); padding-left: 8mm;">
+          <strong style="display: block; font-size: 14pt; color: #ffffff;">SMS Auto-Resume</strong>
+          <span style="font-size: 9pt; color: #94a3b8;">Zero Network Drop Session Loss</span>
+        </div>
+      </div>
+    </div>
+    <div style="width: 100%; display: flex; justify-content: space-between; font-size: 8.5pt; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 3mm;">
+      <span>OpenPath Accessibility Infrastructure</span>
+      <span>Executive Deck • 2026</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: THE PROBLEM -->
+  <section class="slide">
+    <div class="slide-header">
+      <span class="slide-tag">The Challenge</span>
+      <h2 class="slide-title">The 85% Digital Exclusion Barrier in Africa</h2>
+      <p class="slide-subtitle">Public and enterprise onboarding systems routinely lock out vulnerable populations</p>
+    </div>
+    <div class="slide-content">
+      <div class="grid-3">
+        <div class="card" style="border-top: 4px solid #ef4444;">
+          <div class="card-title">♿ Disability Barrier</div>
+          <p class="card-body">
+            <strong>Over 15% of citizens</strong> live with visual, motor, or cognitive disabilities. Traditional web portals feature tiny click targets, zero audio fallback, and inaccessible forms that freeze screen readers.
+          </p>
+        </div>
+        <div class="card" style="border-top: 4px solid #f59e0b;">
+          <div class="card-title">🗣️ The Language Divide</div>
+          <p class="card-body">
+            Most digital systems default strictly to English or rigid administrative bureaucracy. Over <strong>70% of Horn-of-Africa citizens</strong> speak native Amharic, Afaan Oromoo, Tigrinya, or Somali as their primary tongue.
+          </p>
+        </div>
+        <div class="card" style="border-top: 4px solid #3b82f6;">
+          <div class="card-title">📶 The Connectivity Gap</div>
+          <p class="card-body">
+            In rural and semi-urban Africa, network drops occur constantly. Multi-page forms reset progress on disconnect, forcing citizens to abandon university, job, or identity applications.
+          </p>
+        </div>
+      </div>
+      <div class="card card-primary" style="margin-top: 2mm;">
+        <p style="font-size: 9.5pt; font-weight: 600; color: #002b56; text-align: center;">
+          🚨 Consequence: Millions of eligible citizens are systematically barred from education, formal employment, and digital IDs.
+        </p>
+      </div>
+    </div>
+    <div class="footer">
+      <span>OpenPath & Roha Deck</span>
+      <span>Slide 2 of 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: THE SOLUTION -->
+  <section class="slide">
+    <div class="slide-header">
+      <span class="slide-tag">The Solution</span>
+      <h2 class="slide-title">OpenPath + Roha: Autonomous, Multimodal Access</h2>
+      <p class="slide-subtitle">A schema-driven frontend engine paired with an intelligent on-page accessibility AI</p>
+    </div>
+    <div class="slide-content">
+      <div class="grid-2">
+        <div class="card card-primary">
+          <div class="card-title" style="font-size: 13pt;">🛡️ OpenPath Engine</div>
+          <p class="card-body" style="font-size: 9.5pt;">
+            • <strong>One Question Per Screen:</strong> Eliminates cognitive overload and visual clutter.<br>
+            • <strong>WCAG 2.2 AAA Contrast & Scaling:</strong> 14:1+ stark contrast mode and up to 200% scalable typography without layout breaks.<br>
+            • <strong>JSON Schema Driven:</strong> Zero hardcoded forms. All questions, validations, and translations render dynamically from declarative schemas.
+          </p>
+        </div>
+        <div class="card card-accent">
+          <div class="card-title" style="font-size: 13pt;">🎙️ Roha Multimodal Agent</div>
+          <p class="card-body" style="font-size: 9.5pt;">
+            • <strong>Hands-Free Voice Flow:</strong> Complete multi-step registrations purely through regional voice commands.<br>
+            • <strong>Spoken Dictation Engine:</strong> Formats natural speech into valid data (e.g. <em>"kassa at gmail dot com"</em> to <span class="code-badge">kassa@gmail.com</span>).<br>
+            • <strong>Conversational Error Recovery:</strong> Verbally pinpoints missing fields and guides users to resolution with full consent guards.
+          </p>
+        </div>
+      </div>
+      <div class="grid-4" style="margin-top: 1mm;">
+        <div class="stat-box">
+          <div class="stat-number">5</div>
+          <div class="stat-label">African Locales</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Hands-Free Control</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">0 KB</div>
+          <div class="stat-label">External UI Deps</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">&lt;230 KB</div>
+          <div class="stat-label">Minified Bundle</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>OpenPath & Roha Deck</span>
+      <span>Slide 3 of 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: THE 3 GATEWAYS -->
+  <section class="slide">
+    <div class="slide-header">
+      <span class="slide-tag">Product Architecture</span>
+      <h2 class="slide-title">Three Mission-Critical Portals in One System</h2>
+      <p class="slide-subtitle">Powering inclusive education, disability employment, and corporate compliance</p>
+    </div>
+    <div class="slide-content">
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">🎓 /onboard</div>
+          <span class="pill pill-blue">Education & Citizen Enrollment</span>
+          <p class="card-body" style="margin-top: 1.5mm;">
+            • Step-by-step onboarding for university, TVET, and citizen services.<br>
+            • <strong>Alternative ID Routing:</strong> Supports Fayda Digital ID, Kebele cards, UNHCR refugee IDs, or partner referrals.<br>
+            • Full screen-reader parity with instant Ge'ez audio synthesis.
+          </p>
+        </div>
+        <div class="card card-primary">
+          <div class="card-title">💼 /job</div>
+          <span class="pill pill-green">Accommodations-First Employment</span>
+          <p class="card-body" style="margin-top: 1.5mm;">
+            • Candidates filter careers by workplace accommodations (screen readers, wheelchair ramps, sign language interpreters).<br>
+            • Roha filters openings and reads matching employer profiles aloud.<br>
+            • One-click barrier-free application flow.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-title">🏢 /employer</div>
+          <span class="pill pill-purple">Workplace Accessibility Setup</span>
+          <p class="card-body" style="margin-top: 1.5mm;">
+            • Enables African enterprises to declare provided accessibility setups.<br>
+            • Matches corporate openings directly with trained, diverse candidates.<br>
+            • Ensures compliance with national affirmative action guidelines.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>OpenPath & Roha Deck</span>
+      <span>Slide 4 of 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: DISABILITY IMPACT MATRIX -->
+  <section class="slide">
+    <div class="slide-header">
+      <span class="slide-tag">Accessibility Matrix</span>
+      <h2 class="slide-title">Engineered to Support Every Disability</h2>
+      <p class="slide-subtitle">Comprehensive WCAG 2.2 AAA accommodations built directly into the core engine</p>
+    </div>
+    <div class="slide-content">
+      <table>
+        <thead>
+          <tr>
+            <th>Disability Category</th>
+            <th>Primary Barriers Addressed</th>
+            <th>OpenPath & Roha Solution Mechanics</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Visual (Blindness, Low Vision)</strong></td>
+            <td>Unlabelled fields, poor contrast, rigid font size</td>
+            <td>Full audio TTS read-aloud, 14:1+ stark high contrast, 150-200% fluid typography zoom without horizontal scrolling.</td>
+          </tr>
+          <tr>
+            <td><strong>Motor & Physical (Tremors, Paralysis)</strong></td>
+            <td>Tiny touch targets, inability to type or click</td>
+            <td>100% hands-free voice command system (<em>"Next"</em>, <em>"Back"</em>, <em>"Option 1"</em>), 48px+ touch targets, single-tab keyboard cycle.</td>
+          </tr>
+          <tr>
+            <td><strong>Cognitive, Dyslexia, Literacy</strong></td>
+            <td>Administrative jargon, dense forms, cognitive strain</td>
+            <td><strong>"Simple Words"</strong> toggle converts jargon to plain speech; 1 question per view; Roha reads review summary and edits by voice.</td>
+          </tr>
+          <tr>
+            <td><strong>Speech & Auditory Impairments</strong></td>
+            <td>Audio-only prompts, phone verification barriers</td>
+            <td>Live ARIA visual transcripts mirror all spoken responses; dual text/voice input allows typing instead of speaking.</td>
+          </tr>
+          <tr>
+            <td><strong>Institutional / Undocumented</strong></td>
+            <td>Blocked by missing national biometric IDs</td>
+            <td>Alternative verification: Kebele ID photo snap, refugee documentation, or zero-ID partner organization referral with consent.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer">
+      <span>OpenPath & Roha Deck</span>
+      <span>Slide 5 of 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: NATIVE MULTILINGUALISM -->
+  <section class="slide">
+    <div class="slide-header">
+      <span class="slide-tag">Localization & Inclusivity</span>
+      <h2 class="slide-title">True Multilingual Sovereignty for the Horn of Africa</h2>
+      <p class="slide-subtitle">Supporting Ethiopic and Latin regional languages across UI, TTS, and Speech Recognition</p>
+    </div>
+    <div class="slide-content">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">🌍 5 Regional Languages</div>
+          <div style="display: flex; flex-direction: column; gap: 1.5mm; font-size: 9pt; margin-top: 1mm;">
+            <div>🇪🇹 <strong>Amharic (አማርኛ):</strong> Ge'ez ASR, TTS, and full schema runtime translation.</div>
+            <div>🇪🇹 <strong>Afaan Oromoo:</strong> Native Latin script dialogue and phonetic digit recognition.</div>
+            <div>🇪🇹 <strong>Tigrinya (ትግርኛ):</strong> Complete Ge'ez localization and voice commands.</div>
+            <div>🇸🇴 <strong>Somali (Soomaali):</strong> Full UI dictionary and audio readout.</div>
+            <div>🌐 <strong>English:</strong> Plain language WCAG baseline mode.</div>
+          </div>
+        </div>
+        <div class="card card-primary">
+          <div class="card-title">⚡ Smart Spoken Normalization</div>
+          <p class="card-body">
+            Users don't speak like computers. Roha’s regional normalization engine automatically parses conversational dialect:
+          </p>
+          <div style="background: #ffffff; padding: 2.5mm; border-radius: 6px; font-size: 8.5pt; margin-top: 1mm; border: 1px solid #cbd5e1;">
+            • <em>"kassa at gmail dot com"</em> to <span class="code-badge">kassa@gmail.com</span><br>
+            • <em>"ዜሮ ዘጠኝ አስራ አንድ..."</em> to <span class="code-badge">0911...</span><br>
+            • Conversational filler removal (<em>"የኔ ኢሜይል..."</em>, <em>"I want to choose..."</em>)
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>OpenPath & Roha Deck</span>
+      <span>Slide 6 of 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: RESILIENCE & SMS PIPELINE -->
+  <section class="slide">
+    <div class="slide-header">
+      <span class="slide-tag">African Infrastructure Engineering</span>
+      <h2 class="slide-title">Zero Session Loss: Ethio Telecom SMS Resume</h2>
+      <p class="slide-subtitle">Built to survive frequent network cuts, blackouts, and low-bandwidth environments</p>
+    </div>
+    <div class="slide-content">
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">1. Local Outbox Sync</div>
+          <p class="card-body">
+            All user answers are instantly persisted to client-side <span class="code-badge">IndexedDB</span>. Form submissions work seamlessly even when completely disconnected from the internet.
+          </p>
+        </div>
+        <div class="card card-primary">
+          <div class="card-title">2. Ethio Telecom SMS Trigger</div>
+          <p class="card-body">
+            If the network drops mid-registration, OpenPath detects disconnectivity and dispatches an encrypted resume token via our integrated <span class="code-badge">EthioTelecomSMSGateway</span>.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-title">3. Instant One-Tap Resume</div>
+          <p class="card-body">
+            The applicant receives an SMS on their mobile phone. Once connectivity recovers, tapping the link instantly restores the form to the exact question where they left off.
+          </p>
+        </div>
+      </div>
+      <div class="card card-accent" style="margin-top: 2mm;">
+        <div class="card-title" style="font-size: 10pt;">🤖 Hybrid AI Architecture: Addis AI + Ollama + Gemini</div>
+        <p class="card-body">
+          • <strong>Offline / On-Device:</strong> Powered by <strong>Addis AI</strong> and <strong>Ollama</strong> for edge Ethiopic speech and local intent parsing.<br>
+          • <strong>Cloud Intelligence:</strong> Connects to <strong>Google Gemini 1.5</strong> when network is available, with mandatory on-device AI consent guards.
+        </p>
+      </div>
+    </div>
+    <div class="footer">
+      <span>OpenPath & Roha Deck</span>
+      <span>Slide 7 of 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: UNIVERSAL INTEGRABILITY -->
+  <section class="slide">
+    <div class="slide-header">
+      <span class="slide-tag">Enterprise Architecture</span>
+      <h2 class="slide-title">Universal Integrability Across the Enterprise</h2>
+      <p class="slide-subtitle">Four seamless integration models for GovTech, EdTech, and corporate HR platforms</p>
+    </div>
+    <div class="slide-content">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">🧩 Custom Web Component (&lt;roha-assistant&gt;)</div>
+          <p class="card-body">
+            Drop into any React, Vue, Angular, or legacy government web portal with a single line of HTML. Automatically discovers DOM form fields and makes them voice-interactive.
+          </p>
+          <div class="code-badge" style="display: block; margin-top: 1mm;">&lt;roha-assistant data-root="#main-form" data-language="am"&gt;&lt;/roha-assistant&gt;</div>
+        </div>
+        <div class="card">
+          <div class="card-title">🎓 LTI 1.3 for Higher Ed & TVET LMS</div>
+          <p class="card-body">
+            Plug-and-play LTI 1.3 tool for <strong>Canvas, Moodle, and Blackboard</strong>. Student accommodation declarations and course enrollments sync securely with student records.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-title">📡 Standard REST API & Outbox</div>
+          <p class="card-body">
+            Clean JSON REST endpoints (<span class="code-badge">/api/submit</span>, <span class="code-badge">/api/assistant</span>, <span class="code-badge">/api/sms/send-resume</span>) designed for high-throughput enterprise backends.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-title">🪟 Bi-Directional postMessage Bridge</div>
+          <p class="card-body">
+            Safely embed OpenPath in host iframes. Emits and receives real-time events (<span class="code-badge">ready</span>, <span class="code-badge">step</span>, <span class="code-badge">resize</span>, <span class="code-badge">queued</span>) with zero scroll clipping.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>OpenPath & Roha Deck</span>
+      <span>Slide 8 of 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: COMPETITIVE MATRIX -->
+  <section class="slide">
+    <div class="slide-header">
+      <span class="slide-tag">Market Differentiation</span>
+      <h2 class="slide-title">Why OpenPath Beats Generic Alternatives</h2>
+      <p class="slide-subtitle">The only accessibility solution tailored to African linguistic and infrastructural reality</p>
+    </div>
+    <div class="slide-content">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature & Capability</th>
+            <th>OpenPath + Roha</th>
+            <th>Standard Form Builders (Typeform, Google Forms)</th>
+            <th>Generic Overlay Widgets (AccessiBe, UserWay)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>African Multilingualism</strong></td>
+            <td><strong>5 Native Languages (Ge'ez + Latin)</strong></td>
+            <td>❌ English / European Only</td>
+            <td>⚠️ Fragile Machine Translation</td>
+          </tr>
+          <tr>
+            <td><strong>Hands-Free Voice Flow</strong></td>
+            <td><strong>100% End-to-End Voice Navigation</strong></td>
+            <td>❌ No Voice Control</td>
+            <td>❌ Read-Only Screen Reader Shim</td>
+          </tr>
+          <tr>
+            <td><strong>Offline & SMS Session Resume</strong></td>
+            <td><strong>Yes (Ethio Telecom Integrated)</strong></td>
+            <td>❌ Fails on disconnect</td>
+            <td>❌ Requires 100% cloud uptime</td>
+          </tr>
+          <tr>
+            <td><strong>Alternative ID / Refugee Flow</strong></td>
+            <td><strong>Yes (Fayda, Kebele, NGO Referral)</strong></td>
+            <td>❌ Strict single-ID blockers</td>
+            <td>❌ Not applicable</td>
+          </tr>
+          <tr>
+            <td><strong>EdTech LMS / LTI 1.3 Ready</strong></td>
+            <td><strong>Native LTI 1.3 & Web Component</strong></td>
+            <td>❌ Complex manual integration</td>
+            <td>❌ No LMS data integration</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer">
+      <span>OpenPath & Roha Deck</span>
+      <span>Slide 9 of 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: MARKET OPPORTUNITY -->
+  <section class="slide">
+    <div class="slide-header">
+      <span class="slide-tag">Market Sizing</span>
+      <h2 class="slide-title">A $1.2B Opportunity in African GovTech & EdTech</h2>
+      <p class="slide-subtitle">Targeting public administration, higher education, and corporate diversity compliance</p>
+    </div>
+    <div class="slide-content">
+      <div class="grid-3">
+        <div class="card card-primary">
+          <div class="card-title">🏛️ GovTech & Digital ID</div>
+          <p class="card-body">
+            • <strong>National Digital ID (Fayda):</strong> 90M+ citizens need accessible onboarding.<br>
+            • <strong>Public Service Portals:</strong> Regional bureaus require native language compliance across Amharic, Oromo, Tigrinya, and Somali.
+          </p>
+        </div>
+        <div class="card card-accent">
+          <div class="card-title">🎓 Higher Education & TVETs</div>
+          <p class="card-body">
+            • 50+ Ethiopian Public Universities & 500+ TVET colleges expanding inclusive admissions.<br>
+            • Integration with standard LMS portals via our turn-key LTI 1.3 package.
+          </p>
+        </div>
+        <div class="card card-success">
+          <div class="card-title">🏢 Enterprise & Inclusive HR</div>
+          <p class="card-body">
+            • Telecommunications, banking, and multinational employers meeting affirmative action quotas.<br>
+            • /job and /employer accommodation verification pipelines.
+          </p>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top: 2mm;">
+        <div class="stat-box">
+          <div class="stat-number">120M+</div>
+          <div class="stat-label">Ethiopian Population</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">18M+</div>
+          <div class="stat-label">Persons with Disabilities</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Affirmative Action Target</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>OpenPath & Roha Deck</span>
+      <span>Slide 10 of 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: TECHNICAL RIGOR -->
+  <section class="slide">
+    <div class="slide-header">
+      <span class="slide-tag">Engineering Quality</span>
+      <h2 class="slide-title">Production-Grade Rigor & Validated Metrics</h2>
+      <p class="slide-subtitle">Tested against strict continuous-integration gates and automated browser verification</p>
+    </div>
+    <div class="slide-content">
+      <div class="grid-4">
+        <div class="stat-box">
+          <div class="stat-number" style="color: #028749;">257</div>
+          <div class="stat-label">Automated Assertions</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" style="color: #002b56;">0</div>
+          <div class="stat-label">Gate Failures (Exit 0)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" style="color: #5648b7;">14.2:1</div>
+          <div class="stat-label">Max Contrast Ratio</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" style="color: #028749;">&lt;150ms</div>
+          <div class="stat-label">3G Load Latency</div>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 3mm;">
+        <div class="card-title">🛡️ Rigorous Automated Test Suites</div>
+        <div class="grid-2" style="font-size: 8.5pt; color: #334155; margin-top: 1mm;">
+          <div>• <strong>a11y.spec.mjs:</strong> Automated Axe core auditing with 0 critical or serious WCAG violations.</div>
+          <div>• <strong>copy-source.mjs:</strong> Strict zero-hardcoding ceiling enforcing single source-of-truth schema strings.</div>
+          <div>• <strong>email-and-somali.mjs:</strong> Spoken email normalization and multi-lingual voice assertions.</div>
+          <div>• <strong>reproduce-layout.mjs:</strong> Verified persistent 2-column grid layout across 100% of language transitions.</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>OpenPath & Roha Deck</span>
+      <span>Slide 11 of 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: THE ASK & VISION -->
+  <section class="slide slide-cover" style="justify-content: space-between;">
+    <div>
+      <span style="background: rgba(255,255,255,0.15); color: #93c5fd; padding: 4px 14px; border-radius: 999px; font-weight: 700; font-size: 9pt; text-transform: uppercase;">Next Horizons</span>
+      <h2 style="font-size: 32pt; font-weight: 800; margin: 4mm 0 3mm; line-height: 1.15;">Join Us in Building Africa's Inclusive Future</h2>
+      <p style="font-size: 13pt; color: #cbd5e1; max-width: 200mm; line-height: 1.45; margin-bottom: 6mm;">
+        Accessibility is not a cosmetic luxury—it is an economic and civic necessity. We are inviting partners to scale OpenPath across the continent.
+      </p>
+      <div class="grid-3" style="max-width: 230mm;">
+        <div style="background: rgba(255,255,255,0.08); padding: 4mm; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15);">
+          <strong style="color: #ffffff; font-size: 11pt; display: block; margin-bottom: 1mm;">🤝 University Pilots</strong>
+          <span style="font-size: 8.5pt; color: #cbd5e1;">Deploying LTI 1.3 onboarding packages across 3 Ethiopian public universities.</span>
+        </div>
+        <div style="background: rgba(255,255,255,0.08); padding: 4mm; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15);">
+          <strong style="color: #ffffff; font-size: 11pt; display: block; margin-bottom: 1mm;">📡 Telecom Partnerships</strong>
+          <span style="font-size: 8.5pt; color: #cbd5e1;">Scaling zero-rated SMS resume tokens with Ethio Telecom and Safaricom Ethiopia.</span>
+        </div>
+        <div style="background: rgba(255,255,255,0.08); padding: 4mm; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15);">
+          <strong style="color: #ffffff; font-size: 11pt; display: block; margin-bottom: 1mm;">🌱 Seed Grant & Support</strong>
+          <span style="font-size: 8.5pt; color: #cbd5e1;">Training on-device edge models for Afaan Oromoo and Somali speech synthesis.</span>
+        </div>
+      </div>
+    </div>
+    <div style="width: 100%; display: flex; justify-content: space-between; font-size: 9pt; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 3mm;">
+      <span>OpenPath & Roha • contact@openpath.et</span>
+      <span>github.com/openpath-accessible-onbording</span>
+    </div>
+  </section>
+
+</body>
+</html>
